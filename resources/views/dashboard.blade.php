@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','My Dashboard | WAYFINDER')
+@section('content')
+<div class="container py-5"><span class="eyebrow">PERSONAL SPACE</span><h1 class="fw-bold mt-2">Welcome, {{ auth()->user()->name }}</h1><p class="text-secondary">Your career journey, in one place.</p><div class="row g-3 my-4"><div class="col-md-4"><a class="dashboard-tile" href="{{ route('profile.edit') }}"><strong>My Profile</strong><span>Update your education and career details</span></a></div><div class="col-md-4"><a class="dashboard-tile" href="{{ route('opportunities.index') }}"><strong>Explore Opportunities</strong><span>Discover new career options</span></a></div></div><h4 class="fw-bold mt-5">My opportunity tracker</h4>@forelse($applications as $application)<div class="op-card my-3"><strong>{{ $application->opportunity->title }}</strong><p class="small text-secondary mb-1">{{ $application->opportunity->organization }}</p><span class="badge text-bg-light">{{ ucfirst($application->status) }}</span></div>@empty<p class="text-secondary">You have not added any opportunities to your tracker yet.</p>@endforelse</div>
+@endsection
